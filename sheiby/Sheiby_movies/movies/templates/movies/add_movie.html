@@ -1,0 +1,52 @@
+{% extends '_base.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<div class="container py-5"> <div class="row justify-content-center"> <div class="col-md-8 col-lg-6"> <!-- Card با سایه و انحنا --> <div class="card shadow-lg border-0 rounded-3"> <!-- هدر کارت --> <div class="card-header bg-primary text-white text-center py-3 rounded-top-3"> <h3 class="mb-0 fw-bold"> <i class="fas fa-film me-2"></i>اضافه کردن فیلم جدید </h3> </div>
+
+            <!-- بدنه کارت -->
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label fw-semibold">
+                            {{ field.label }}
+                            {% if field.field.required %}
+                                <span class="text-danger">*</span>
+                            {% endif %}
+                        </label>
+                        
+                        {% if field.errors %}
+                            {% render_field field class="form-control is-invalid" placeholder=field.label %}
+                            <div class="invalid-feedback">
+                                {% for error in field.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            {% render_field field class="form-control" placeholder=field.label %}
+                        {% endif %}
+                        
+                        {% if field.help_text %}
+                            <div class="form-text text-muted">{{ field.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                    <!-- ersal -->
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg px-5 py-2">
+                            <i class="fas fa-plus-circle me-2"></i>
+                            اضافه کردن فیلم
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div><style> .card { transition: transform 0.3s ease; } .card:hover { transform: translateY(-5px); } .form-control { border-radius: 0.5rem; border: 1px solid #dee2e6; padding: 0.75rem 1rem; } .form-control:focus { border-color: #0d6efd; box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25); } .btn-primary { border-radius: 0.5rem; font-weight: 600; transition: all 0.3s ease; } .btn-primary:hover { transform: scale(1.05); } </style>
+{% endblock %}

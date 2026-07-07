@@ -1,0 +1,135 @@
+{% extends '_base.html'%}
+{% load static%}
+
+{% block content %}
+<div class="container py-4">
+    <div class="movie-header">
+        <h2>🎬 Movie Collection</h2>
+    </div>
+
+    {% for movie in movies %}
+        <div class="card mb-4 border-0 shadow-lg" style="border-radius: 15px; min-height: 220px;">
+            <div class="row g-0 align-items-stretch p-3 h-100">
+                <!-- Movie Image -->
+                <div class="col-md-3 d-flex align-items-center justify-content-center">
+                    {% if movie.image %}
+                        <img src="{{ movie.image.url }}"
+                             class="img-fluid rounded-3"
+                             style="height: 400px; width: 100%; object-fit: cover;">
+                    {% else %}
+                        <img src="{% static 'images/default_image.jpg' %}"
+                             class="img-fluid rounded-3"
+                             style="height: 400px; width: 100%; object-fit: cover;">
+                    {% endif %}
+                </div>
+
+                <!-- Movie Detail -->
+                <div class="col-md-9 d-flex flex-column">
+                    <div class="card-body py-2 d-flex flex-column">
+                        <h4 class="card-title mb-2">{{ movie.name }}</h4>
+                        <h6 class="card-subtitle mb-3">نویسنده: {{ movie.director }}</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong>ستارگان:</strong> {{ movie.stars }}</p>
+                                <p class="mb-1"><strong> IMDB</strong> {{ movie.imdb_rating }} / 10</p>
+                                <p class="mb-1"><strong> کیفیت </strong> {{ movie.quality }} </p>
+                                <p class="mb-1"><strong> زمان </strong> {{ movie.time_length }} </p>
+                                <p class="mb-1"><strong> محصول کشور </strong> {{ movie.country }} </p>
+
+                            </div>
+{#                            <div class="col-md-6">#}
+{#                                <p class="mb-1"><strong>Vote %:</strong> {{ movie.reviews}}/5%</p>#}
+{#                                <p class="mb-1"><strong>Total Voters:</strong> {{ movie.total_voters }}</p>#}
+{#                            </div>#}
+                        </div>
+
+                        <p class="mb-2"><strong>Genre:</strong>
+                            {% for g in movie.genre.all %}
+                                {{ g.name }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        </p>
+
+                        <!-- kholase -->
+                        <div class="bg-light p-3 rounded-3 mt-2 flex-grow-1">
+                            <p class="mb-0 text-secondary" style="line-height: 1.6;">
+                                {{ movie.summary|truncatewords:40 }}
+                            </p>
+                        </div>
+                    <div>
+                        <a> </a>
+                    </div>
+                        <!-- Action Button ha -->
+                        <div class="d-flex justify-content-end gap-2 mt-3">
+                            <a href="{% url 'movie_detail' movie.id %}"
+                               class="btn btn-outline-primary btn-sm px-4">
+                                <i class="fas fa-eye"></i> Details
+                            </a>
+                            {% if user.user_type == 'STAFF' or user.user_type == 'SUPERUSER' %}
+                                <a href="{% url 'movie_update' movie.id %}"
+                                   class="btn btn-outline-success btn-sm px-4">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a href="{% url 'movie_delete' movie.id %}"
+                                   class="btn btn-outline-danger btn-sm px-4">
+                                    <i class="fas fa-trash"></i> Delete
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="text-center mt-5">
+            <i class="fas fa-film" style="font-size: 4rem; color: #00d4ff;"></i>
+            <p class="text-muted mt-3 fs-5">No movies found 🎞️</p>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- Pagination -->
+{% if page_obj.paginator.num_pages > 1 %}
+<nav aria-label="Page navigation" class="container mb-5">
+    <ul class="pagination justify-content-center mb-0">
+        <!-- Previous Button -->
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">&laquo;</span>
+            </li>
+        {% endif %}
+
+        <!-- Page nnumber -->
+        {% for num in page_obj.paginator.page_range %}
+            {% if num == page_obj.number %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+            {% elif num > page_obj.number|add:-3 and num < page_obj.number|add:3 %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+            {% endif %}
+        {% endfor %}
+
+        <!--  Button badi -->
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">&raquo;</span>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

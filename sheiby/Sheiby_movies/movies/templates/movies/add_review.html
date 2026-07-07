@@ -1,0 +1,26 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2>{% if review %}Edit{% else %}Add{% endif %} Review</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            {{ form.text.label_tag }}
+            {{ form.text }}
+            {% for error in form.text.errors %}
+                <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            {{ form.rating.label_tag }}
+            {{ form.rating }}
+            {% for error in form.rating.errors %}
+                <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary">
+            {% if review %}Update Review{% else %}Submit Review{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

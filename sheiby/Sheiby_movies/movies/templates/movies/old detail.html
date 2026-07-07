@@ -1,0 +1,281 @@
+{#{% extends "_base.html" %}#}
+{#{% block content %}#}
+{#<div class="container mt-5">#}
+{#  <div class="card shadow-lg border-0 rounded-4">#}
+{#    <div class="card-body">#}
+{#      <h2 class="card-title text-center mb-4">{{ movie.name }}</h2>#}
+{##}
+{#      <ul class="list-group list-group-flush mb-3">#}
+{#        <li class="list-group-item"><strong>Director:</strong> {{ movie.director }}</li>#}
+{#        <li class="list-group-item"><strong>Stars:</strong> {{ movie.stars }}</li>#}
+{#        <li class="list-group-item"><strong>Genre:</strong> {{ movie.genre }}</li>#}
+{#      </ul>#}
+{##}
+{#      <h5 class="fw-bold mt-3">Summary:</h5>#}
+{#      <p class="text-muted">{{ movie.summary }}</p>#}
+{##}
+{#      <div class="text-center">#}
+{#        <a href="{% url 'movies' %}" class="btn btn-outline-secondary mt-3 px-4">#}
+{#          ← Back to list#}
+{#        </a>#}
+{#      </div>#}
+{#        {% for i in movie.reviews.all %}#}
+{#        {{ i.user }}:{{ i.text }}#}
+{#    {% endfor %}#}
+{#    </div>#}
+{#  </div>#}
+{##}
+{#</div>#}
+{##}
+{##}
+{#{% endblock %}#}
+{##}
+{##------------------------------------#}
+{#{% extends "_base.html" %}#}
+{#{% block content %};#}
+{##}
+{##}
+{#  <div style="text-align: center">#}
+{#      {% if movie.trailer %}#}
+{#      <video width="70%" height="auto" controls>#}
+{##}
+{#  <source src='{{ movie.trailer.url }}' type="video/mp4">#}
+{##}
+{#    </video>#}
+{#  {% endif %}#}
+{#  </div>#}
+{#<div class="container mt-5">#}
+{#  <div class="card shadow-lg border-0 rounded-4">#}
+{#    <div class="card-body">#}
+{#      <h2 class="card-title text-center mb-4">{{ movie.name }}</h2>#}
+{##}
+{#      <ul class="list-group list-group-flush mb-3" dir="rtl">#}
+{#        <li class="list-group-item"><strong>کارگردان:</strong> {{ movie.director }}</li>#}
+{#        <li class="list-group-item"><strong>ستارگان:</strong> {{ movie.stars }}</li>#}
+{#        <li class="list-group-item"><strong>ژانر:</strong> {% for g in movie.genre.all %}#}
+{#    {{ g.name }}{% if not forloop.last %}, {% endif %}#}
+{#{% endfor %}</li>#}
+{#          <li class="list-group-item"><strong> امتیاز IMDB</strong> {{ movie.imdb_rating }}</li>#}
+{#          <li class="list-group-item"><strong>هزینه:</strong> {{ movie.budget }} $</li>#}
+{#          <li class="list-group-item"><strong>تایم:</strong> {{ movie.time_length }} دقیقه</li>#}
+{#          <li class="list-group-item"><strong>کشور سازنده:</strong> {{ movie.country }} </li>#}
+{#                <li class="list-group-item"><strong>مناسب برای:</strong> {{ movie.pg }} + </li>#}
+{#                <li class="list-group-item"><strong>کیفیت:</strong> {{ movie.quality }}</li>#}
+{##}
+{##}
+{##}
+{#      </ul>#}
+{##}
+{#      <h5 class="fw-bold mt-3">خلاصه:</h5>#}
+{#      <p class="text-muted">{{ movie.summary }}</p>#}
+{##}
+{#      <div class="text-center">#}
+{#        <a href="{% url 'movies' %}" class="btn btn-outline-secondary mt-3 px-4">#}
+{#          بازگشت#}
+{#        </a>#}
+{#      </div>#}
+{#    </div>#}
+{#  </div>#}
+{##}
+{#  <!-- Review ha -->#}
+{#  <div class="card shadow-lg border-0 rounded-4 mt-4">#}
+{#    <div class="card-header bg-primary text-white">#}
+{#      <h4 class="mb-0">#}
+{#        <i class="bi bi-chat-left-text"></i> Reviews ({{ movie.reviews.count }})#}
+{#      </h4>#}
+{#    </div>#}
+{##}
+{#    <div class="card-body">#}
+{#      <!-- miangin  -->#}
+{#      {% if movie.reviews.exists %}#}
+{#        <div class="alert alert-info text-center mb-4">#}
+{#          <h5 class="mb-2">میانگین امتیاز</h5>#}
+{#          <div class="display-4 fw-bold text-warning">#}
+{#            {{ average_rating|floatformat:1 }}/5#}
+{#          </div>#}
+{#          <div class="mt-2">#}
+{#            {% with ''|center:average_rating|floatformat:0 as range %}#}
+{#              {% for i in range %}#}
+{#                <i class="bi bi-star-fill text-warning fs-4"></i>#}
+{#              {% endfor %}#}
+{#            {% endwith %}#}
+{#          </div>#}
+{#        </div>#}
+{#      {% endif %}#}
+{##}
+{#      <!--!-- !-- !-- !-- !-- !-- !-- !--  Individual Reviews -->#}
+{#      {% if movie.reviews.exists %}#}
+{#        {% for review in movie.reviews.all %}#}
+{#          <div class="card mb-3 border-start border-4 border-primary">#}
+{#            <div class="card-body">#}
+{#              <div class="d-flex justify-content-between align-items-center mb-2">#}
+{#                <div>#}
+{#                  <h5 class="mb-0">#}
+{#                    <i class="bi bi-person-circle text-primary"></i>#}
+{#                    {{ review.user.username }}#}
+{#                  </h5>#}
+{#                  <small class="text-muted">#}
+{#                    <i class="bi bi-clock"></i>#}
+{#                    {{ review.created_at|date:"F d, Y - H:i" }}#}
+{#                  </small>#}
+{#                </div>#}
+{##}
+{#                {% if review.rating %}#}
+{#                  <div class="badge bg-warning text-dark fs-6 px-3 py-2">#}
+{#                    <i class="bi bi-star-fill"></i> {{ review.rating }}/5#}
+{#                  </div>#}
+{#                {% endif %}#}
+{#              </div>#}
+{##}
+{#              <p class="card-text mt-3">{{ review.text }}</p>#}
+{#            </div>#}
+{#          </div>#}
+{#        {% endfor %}#}
+{#      {% else %}#}
+{#        <div class="text-center py-5">#}
+{#          <i class="bi bi-chat-left-dots display-1 text-muted"></i>#}
+{#          <p class="lead text-muted mt-3">No reviews yet. Be the first to review!</p>#}
+{#        </div>#}
+{#      {% endif %}#}
+{#    <div>#}
+{##}
+{#    </div>#}
+{#{% if user.is_authenticated %}#}
+{#    <h4>#}
+{#        {% if user_review %}#}
+{#            Edit Your Review#}
+{#        {% else %}#}
+{#            Add Your Review#}
+{#        {% endif %}#}
+{#    </h4>#}
+{#    <form method="POST">#}
+{#        {% csrf_token %}#}
+{#        <div>#}
+{#            <label>Rating (0-5):</label>#}
+{#            <input type="number" name="rating" min="0" max="5"#}
+{#                   value="{% if user_review %}{{ user_review.rating }}{% endif %}" required>#}
+{#        </div>#}
+{#        <div>#}
+{#            <label>Review:</label>#}
+{#            <textarea name="text" rows="4" cols="50" required>{% if user_review %}{{ user_review.text }}{% endif %}</textarea>#}
+{#        </div>#}
+{#        <button type="submit">#}
+{#            {% if user_review %}Update Review{% else %}Submit Review{% endif %}#}
+{#        </button>#}
+{#    </form>#}
+{##}
+{##}
+{##}
+{#    ########################################################}
+{#{% for review in movie.reviews.all %}#}
+{#  <div class="card mb-3 border-start border-4 border-primary">#}
+{#    <div class="card-body">#}
+{#      <div class="d-flex justify-content-between align-items-center mb-2">#}
+{#        <div>#}
+{#          <h5 class="mb-0">#}
+{#            <i class="bi bi-person-circle text-primary"></i>#}
+{#            {{ review.user.username }}#}
+{#          </h5>#}
+{#          <small class="text-muted">#}
+{#            <i class="bi bi-clock"></i>#}
+{#            {{ review.created_at|date:"F d, Y - H:i" }}#}
+{#          </small>#}
+{#        </div>#}
+{##}
+{#        {% if review.rating %}#}
+{#          <div class="badge bg-warning text-dark fs-6 px-3 py-2">#}
+{#            <i class="bi bi-star-fill"></i> {{ review.rating }}/5#}
+{#          </div>#}
+{#        {% endif %}#}
+{##}
+        {# اینجا دکمه ویرایش فقط برای کاربر خودش #}
+{#        {% if review.user == user %}#}
+{#          <a href="{% url 'edit_review' review.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>#}
+{#        {% endif %}#}
+{#      </div>#}
+{##}
+{#      <p class="card-text mt-3">{{ review.text }}</p>#}
+{#    </div>#}
+{#  </div>#}
+{#{% endfor %}#}
+{#salammm#}
+{#    #########################################################}
+{#<!-- فرم حذف جداگانه -->    #}#<!-- فرم حذف جداگانه -->    #<!-- فرم حذف جداگانه -->    #<!-- فرم حذف جداگانه -->    #<!-- فرم حذف جداگانه -->    #<!-- فرم حذف جداگانه -->    #<!-- فرم حذف جداگانه -->    #<!-- فرم حذف جداگانه -->    #<!-- فرم حذف جداگانه -->    #<!-- فرم حذف جداگانه -->
+{#    {% if user_review %}#}
+{#        <form method="post" action="{% url 'delete_review' user_review.id %}">#}
+{#            {% csrf_token %}#}
+{#            <button type="submit" style="background-color:red; color:white; margin-top:10px;">#}
+{#                Delete Review#}
+{#            </button>#}
+{#        </form>#}
+{#    {% endif %}#}
+{#{% else %}#}
+{#    <p><a href="{% url 'login' %}">Login</a> to add a review.</p>#}
+{#{% endif %}#}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{#        <form method="post" enctype="multipart/form-data">#}
+{#            {% csrf_token %}#}
+{#            {{ review_form.as_p }}#}
+{##}
+{#             <button type="submit">Submit</button>#}
+{#        </form>#}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{#{% if user.is_authenticated %}#}
+{#    <h4>{% if user_review %}Edit Your Review#}
+{#    {% else %}#}
+{#        Add Your Review#}
+{#    {% endif %}</h4>#}
+{#    <form method="POST">#}
+{#        {% csrf_token %}#}
+{#        <div>#}
+{#            <label>Rating (0-5):</label>#}
+{#            <input type="number" name="rating" min="0" max="5"#}
+{#                   value="{% if user_review %}{{ user_review.rating }}{% endif %}" required>#}
+{#        </div>#}
+{#        <div>#}
+{#            <label>Review:</label>#}
+{#            <textarea name="text" rows="4" cols="50" required>{% if user_review %}{{ user_review.text }}{% endif %}</textarea>#}
+{#        </div>#}
+{#        <button type="submit">#}
+{#            {% if user_review %}Update Review{% else %}Submit Review{% endif %}#}
+{#        </button>#}
+{#{% if user_review %}#}
+{#<form method="post" action="{% url 'delete_review' user_review.id %}">#}
+{#    {% csrf_token %}#}
+{#    <button type="submit">#}
+{#        Delete Review#}
+{#    </button>#}
+{#</form>#}
+{#{% endif %}#}
+{##}
+{#    </form>#}
+{#{% else %}#}
+{#    <p><a href="{% url 'login' %}">Login</a> to add a review.</p>#}
+{#{% endif %}#}
+{#    </div>#}
+{#    </div>#}
+{#  </div>#}
+{#</div>#}
+{#{% endblock %}#}
